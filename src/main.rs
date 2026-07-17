@@ -56,7 +56,7 @@ fn bresenham(image: &mut Image, mut x0: i32, mut y0: i32, x1: i32, y1: i32, colo
 
 fn main() {
     let image_width = 500;
-    let image_height = 500;
+    let image_height = 600;
 
     let mut new_image = Image::gen_image_color(
         image_width,
@@ -64,7 +64,11 @@ fn main() {
         Color::BLACK
     );
 
-    bresenham(&mut new_image, 50, 50, 400, 250, Color::WHITE);
+    // Linea a ~36 grados (dx = 280, dy = 203 -> tan(36°) ≈ 0.7265)
+    // Las 3 lineas comparten el mismo angulo, apiladas una debajo de otra.
+    linea_ecuacion(&mut new_image, 50, 30, 330, 233, Color::WHITE);
+            dda   (&mut new_image, 50, 90, 330, 293, Color::WHITE);
+    bresenham     (&mut new_image, 50, 150, 330, 353, Color::WHITE);
 
     let output_file_name = "my_first_image.png";
 
